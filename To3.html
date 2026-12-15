@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thành viên Tổ 3</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:ital,wght@0,500;0,600;0,700;1,500&family=Patrick+Hand&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Patrick Hand', cursive, sans-serif;
+            color: #1e2d5a;
+            background-color: #f8faff;
+            background-image: 
+                linear-gradient(to right, #dce6f7 1px, transparent 1px),
+                linear-gradient(to bottom, #dce6f7 1px, transparent 1px);
+            background-size: 26px 26px;
+            min-height: 100vh;
+            padding: 30px 15px 60px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .header-wrapper {
+            text-align: center;
+            margin-bottom: 45px;
+            position: relative;
+        }
+
+        .title-banner {
+            display: inline-block;
+            background-color: #ffe169;
+            padding: 10px 36px;
+            border-radius: 16px;
+            box-shadow: 0 4px 10px rgba(235, 190, 40, 0.25);
+            position: relative;
+            transform: rotate(-0.5deg);
+        }
+
+        .title-banner h1 {
+            font-family: 'Mali', cursive;
+            font-size: clamp(1.7rem, 4vw, 2.3rem);
+            font-weight: 700;
+            color: #1d2b53;
+            letter-spacing: 0.5px;
+        }
+
+        .pencil-decor {
+            position: absolute;
+            right: 5%;
+            top: 45px;
+            width: 38px;
+            height: 38px;
+            pointer-events: none;
+            transform: rotate(15deg);
+        }
+
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px 18px;
+            justify-items: center;
+        }
+
+        @media (min-width: 768px) {
+            .members-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 36px 28px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .members-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .member-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 240px;
+            padding: 12px 12px 18px 12px;
+            border-radius: 8px;
+            box-shadow: 0 6px 16px rgba(28, 45, 90, 0.1);
+            position: relative;
+            text-align: center;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .member-card:nth-child(odd) {
+            transform: rotate(-1.2deg);
+        }
+        .member-card:nth-child(even) {
+            transform: rotate(1.1deg);
+        }
+
+        .member-card:hover {
+            transform: scale(1.03) rotate(0deg);
+            box-shadow: 0 10px 24px rgba(28, 45, 90, 0.16);
+            z-index: 5;
+        }
+
+        .member-card.leader {
+            border: 2px solid #ffd84d;
+        }
+
+        .tape {
+            position: absolute;
+            top: -11px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-1deg);
+            width: 68px;
+            height: 22px;
+            background-color: rgba(255, 219, 92, 0.88);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            z-index: 2;
+        }
+
+        .member-card:nth-child(even) .tape {
+            transform: translateX(-50%) rotate(1.5deg);
+        }
+
+        .photo-frame {
+            width: 100%;
+            aspect-ratio: 1 / 1.05;
+            background-color: #eef4c8;
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .placeholder-avatar {
+            width: 55%;
+            height: 55%;
+            stroke: #7a843b;
+            fill: none;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+        }
+
+        .img-error-badge {
+            position: absolute;
+            bottom: 6px;
+            left: 6px;
+            right: 6px;
+            background: rgba(185, 28, 28, 0.9);
+            color: #fff;
+            font-size: 0.75rem;
+            padding: 4px 6px;
+            border-radius: 4px;
+            word-break: break-all;
+        }
+
+        .member-info {
+            margin-top: 12px;
+            line-height: 1.25;
+        }
+
+        .member-name {
+            font-family: 'Mali', cursive;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1a2956;
+            margin-bottom: 3px;
+        }
+
+        .member-role {
+            font-size: 0.98rem;
+            color: #36497a;
+            font-weight: 500;
+        }
+
+        .member-card.leader .member-role {
+            color: #c97a00;
+            font-weight: 700;
+        }
+
+        .member-subrole {
+            font-size: 0.92rem;
+            color: #4b5f94;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="header-wrapper">
+            <div class="title-banner">
+                <h1>Thành viên Tổ 3</h1>
+            </div>
+            <svg class="pencil-decor" viewBox="0 0 64 64">
+                <polygon points="10,54 16,36 28,48" fill="#f7d098"/>
+                <polygon points="10,54 13,45 19,51" fill="#2d3748"/>
+                <rect x="22" y="12" width="16" height="36" transform="rotate(45 30 30)" fill="#f6ad55"/>
+            </svg>
+        </header>
+
+        <main class="members-grid" id="membersGrid"></main>
+    </div>
+
+    <script>
+        const membersData = [
+            { name: "Nguyễn Quốc Hội", role: "thành viên", subrole: "", img: "tv1.jpg" },
+            { name: "Đào Thịnh Khoa", role: "thành viên", subrole: "lớp phó học tập", img: "tv2.jpeg" },
+            { name: "Đinh Phương Nam", role: "thành viên", subrole: "", img: "tv3.jpeg" },
+            { name: "Hồ Thanh Anh Tuấn", role: "thành viên", subrole: "", img: "tv4.jpeg" },
+            { name: "Đặng Thị Mỹ Duyên", role: "Tổ trưởng Tổ 3", subrole: "", img: "tv5.jpeg" },
+            { name: "Nguyễn Hoàng Bảo Trân", role: "thành viên", subrole: "", img: "tv6.jpeg" },
+            { name: "Hồ Thảo Nguyên", role: "thành viên", subrole: "", img: "tv7.jpeg" },
+            { name: "Phan Trà Mi", role: "thành viên", subrole: "", img: "tv8.jpeg" },
+            { name: "Nguyễn Thị Kim Chi", role: "thành viên", subrole: "", img: "tv9.jpeg" },
+            { name: "Nguyễn Tuấn Anh", role: "thành viên", subrole: "", img: "tv10.jpeg" },
+            { name: "Trần Thị Đoan Trang", role: "thành viên", subrole: "", img: "tv11.jpeg" }
+        ];
+
+        const grid = document.getElementById("membersGrid");
+
+        function createDefaultAvatar() {
+            const svgNS = "http://www.w3.org/2000/svg";
+            const svg = document.createElementNS(svgNS, "svg");
+            svg.setAttribute("class", "placeholder-avatar");
+            svg.setAttribute("viewBox", "0 0 64 64");
+
+            const circle = document.createElementNS(svgNS, "circle");
+            circle.setAttribute("cx", "32");
+            circle.setAttribute("cy", "22");
+            circle.setAttribute("r", "11");
+
+            const path = document.createElementNS(svgNS, "path");
+            path.setAttribute("d", "M12 52 C12 39, 52 39, 52 52");
+
+            svg.appendChild(circle);
+            svg.appendChild(path);
+            return svg;
+        }
+
+        function renderMembers() {
+            grid.innerHTML = "";
+
+            membersData.forEach((member) => {
+                const card = document.createElement("div");
+                const isLeader = member.role.toLowerCase().includes("tổ trưởng");
+                card.className = "member-card" + (isLeader ? " leader" : "");
+
+                const tape = document.createElement("div");
+                tape.className = "tape";
+
+                const photoFrame = document.createElement("div");
+                photoFrame.className = "photo-frame";
+
+                const cleanSrc = (member.img || "").trim();
+
+                if (cleanSrc) {
+                    const img = document.createElement("img");
+                    img.src = cleanSrc;
+                    img.alt = member.name;
+
+                    img.addEventListener("error", () => {
+                        photoFrame.innerHTML = "";
+                        photoFrame.appendChild(createDefaultAvatar());
+
+                        const badge = document.createElement("div");
+                        badge.className = "img-error-badge";
+                        badge.textContent = "Lỗi: " + cleanSrc;
+                        photoFrame.appendChild(badge);
+                    });
+
+                    photoFrame.appendChild(img);
+                } else {
+                    photoFrame.appendChild(createDefaultAvatar());
+                }
+
+                const info = document.createElement("div");
+                info.className = "member-info";
+                info.innerHTML = `
+                    <div class="member-name">${member.name}</div>
+                    <div class="member-role">${member.role}</div>
+                    ${member.subrole ? `<div class="member-subrole">${member.subrole}</div>` : ""}
+                `;
+
+                card.appendChild(tape);
+                card.appendChild(photoFrame);
+                card.appendChild(info);
+                grid.appendChild(card);
+            });
+        }
+
+        renderMembers();
+    </script>
+</body>
+</html>
